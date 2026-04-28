@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vermicultura en Crianza de Truchas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===================== FUENTE DE ÍCONOS ===================== */
+    @font-face {
+      font-family: 'MisIconos';
+      src: url('https://raw.githubusercontent.com/ferrlanda94-eng/ArianaLanda_Myfont/main/Arianalanda_myfont-Regular.ttf') format('truetype');
+    }
+
+    /* ===================== VARIABLES DE DISEÑO ===================== */
+    :root {
+      --bg: #061a14;
+      --bg-card: rgba(12, 46, 34, 0.65);
+      --fg: #e2f0e8;
+      --fg-muted: #7fa894;
+      --accent: #00e6a0;
+      --accent-warm: #f0b429;
+      --accent-coral: #ff6b5a;
+      --accent-sky: #38bdf8;
+      --accent-violet: #c084fc;
+      --border: rgba(0, 230, 160, 0.15);
+      --card-radius: 18px;
+    }
+
+    /* ===================== RESET Y BASE ===================== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ===================== FONDO ATMOSFÉRICO ===================== */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-layer::before {
+      content: '';
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(0, 230, 160, 0.12) 0%, transparent 65%);
+      top: -250px;
+      right: -150px;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .bg-layer::after {
+      content: '';
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      background: radial-gradient(circle, rgba(240, 180, 41, 0.08) 0%, transparent 65%);
+      bottom: -150px;
+      left: -100px;
+      animation: drift 18s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -30px) scale(1.08); }
+    }
+
+    .bg-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* ===================== CONTENEDOR PRINCIPAL ===================== */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===================== PARTÍCULAS FLOTANTES ===================== */
+    .particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      animation: particleFloat linear infinite;
+    }
+
+    @keyframes particleFloat {
+      0% { opacity: 0; transform: translateY(100vh) scale(0); }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-10vh) scale(1); }
+    }
+
+    /* ===================== HEADER ===================== */
+    header {
+      text-align: center;
+      padding: 56px 20px 20px;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 18px;
+      background: rgba(0, 230, 160, 0.08);
+      border: 1px solid rgba(0, 230, 160, 0.2);
+      border-radius: 100px;
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 5.5vw, 3.6rem);
+      line-height: 1.15;
+      color: var(--fg);
+      margin-bottom: 14px;
+    }
+
+    header h1 .highlight {
+      color: var(--accent);
+      position: relative;
+    }
+
+    header h1 .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 2px;
+      opacity: 0.4;
+    }
+
+    header p {
+      color: var(--fg-muted);
+      font-size: clamp(0.92rem, 2vw, 1.1rem);
+      max-width: 620px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    .header-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-warm));
+      border-radius: 2px;
+      margin: 28px auto 0;
+    }
+
+    /* ===================== INSTRUCCIÓN ===================== */
+    .hint {
+      text-align: center;
+      color: var(--fg-muted);
+      font-size: 0.82rem;
+      padding: 20px 20px 8px;
+      opacity: 0.7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .hint-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* ===================== GRID DE TARJETAS ===================== */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 16px 0 60px;
+    }
+
+    @media (max-width: 1024px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+    }
+
+    /* ===================== TARJETA ===================== */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--card-radius);
+      padding: 28px 22px 22px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+      opacity: 0;
+      transform: translateY(30px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px) scale(1.02);
+      border-color: rgba(0, 230, 160, 0.3);
+      box-shadow: 0 12px 40px rgba(0, 230, 160, 0.08);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card.active {
+      border-color: rgba(0, 230, 160, 0.45);
+      box-shadow: 0 8px 32px rgba(0, 230, 160, 0.12), inset 0 0 60px rgba(0, 230, 160, 0.03);
+    }
+
+    .card.active::before {
+      opacity: 1;
+    }
+
+    /* ===================== ÍCONO ===================== */
+    .icono {
+      font-family: 'MisIconos', sans-serif;
+      font-size: 52px;
+      display: block;
+      text-align: center;
+      user-select: none;
+      cursor: pointer;
+      color: var(--accent);
+      margin: 0 auto 16px;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  text-shadow 0.3s ease,
+                  filter 0.3s ease;
+      line-height: 1.1;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .icono:hover {
+      transform: scale(1.18);
+      text-shadow: 0 0 24px rgba(0, 230, 160, 0.5);
+    }
+
+    .icono:active {
+      transform: scale(0.92);
+    }
+
+    .icono:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 6px;
+      border-radius: 4px;
+    }
+
+    .card.active .icono {
+      text-shadow: 0 0 30px rgba(0, 230, 160, 0.6);
+    }
+
+    /* ===================== CONTENIDO DE TARJETA ===================== */
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-align: center;
+      margin-bottom: 6px;
+      color: var(--fg);
+    }
+
+    .card .dato {
+      text-align: center;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .card .desc {
+      text-align: center;
+      color: var(--fg-muted);
+      font-size: 0.82rem;
+      font-weight: 300;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.4s ease 0.1s, margin 0.4s ease;
+      margin-top: 0;
+      line-height: 1.5;
+    }
+
+    .card.active .desc {
+      max-height: 80px;
+      opacity: 1;
+      margin-top: 8px;
+    }
+
+    /* ===================== CANVAS ===================== */
+    .grafico {
+      display: block;
+      margin: 0 auto;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.55s cubic-bezier(0.4, 0, 0.2, 1),
+                  opacity 0.4s ease 0.15s,
+                  margin-top 0.4s ease;
+      margin-top: 0;
+    }
+
+    .card.active .grafico {
+      max-height: 220px;
+      opacity: 1;
+      margin-top: 16px;
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      text-align: center;
+      padding: 28px 20px 36px;
+      border-top: 1px solid var(--border);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    footer p {
+      color: var(--fg-muted);
+      font-size: 0.78rem;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    footer p strong {
+      color: var(--fg);
+      font-weight: 500;
+    }
+
+    /* ===================== REDUCCIÓN DE MOVIMIENTO ===================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Capas de fondo -->
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+  <div class="particles" aria-hidden="true"></div>
+
+  <!-- Contenido principal -->
+  <div class="container">
+
+    <header>
+      <span class="badge">Infografia Interactiva</span>
+      <h1>Vermicultura en la Crianza de <span class="highlight">Truchas</span></h1>
+      <p>Haz clic en cada simbolo para explorar los datos estadisticos que sustentan la eficiencia de la lombriz como alternativa sostenible en acuicultura.</p>
+      <div class="header-line"></div>
+    </header>
+
+    <div class="hint" aria-hidden="true">
+      <span class="hint-dot"></span>
+      Haz clic en los iconos para ver los graficos
+    </div>
+
+    <section class="grid" aria-label="Datos de vermicultura">
+
+      <!-- Tarjeta 1: Proteína en lombrices -->
+      <article class="card">
+        <span class="icono" role="button" tabindex="0" aria-label="Grafico: Proteina en lombrices" data-index="0">B</span>
+        <h3>Proteina en lombrices</h3>
+        <p class="dato">54.6% – 62.2%</p>
+        <p class="desc">Rango de proteina cruda medido en Eisenia fetida</p>
+        <canvas class="grafico" width="280" height="190"></canvas>
+      </article>
+
+      <!-- Tarjeta 2: Reducción de nutrientes -->
+      <article class="card">
+        <span class="icono" role="button" tabindex="0" aria-label="Grafico: Reduccion de nutrientes" data-index="1">I</span>
+        <h3>Reduccion de nutrientes</h3>
+        <p class="dato">45% – 60%</p>
+        <p class="desc">Disminucion de residuos organicos en el agua</p>
+        <canvas class="grafico" width="280" height="190"></canvas>
+      </article>
+
+      <!-- Tarjeta 3: Temperatura del agua -->
+      <article class="card">
+        <span class="icono" role="button" tabindex="0" aria-label="Grafico: Temperatura del agua" data-index="2">D</span>
+        <h3>Temperatura del agua</h3>
+        <p class="dato">10°C – 18°C</p>
+        <p class="desc">Rango optimo para cria de truchas arcoiris</p>
+        <canvas class="grafico" width="280" height="190"></canvas>
+      </article>
+
+      <!-- Tarjeta 4: Oxígeno disuelto -->
+      <article class="card">
+        <span class="icono" role="button" tabindex="0" aria-label="Grafico: Oxigeno disuelto" data-index="3">H</span>
+        <h3>Oxigeno disuelto</h3>
+        <p class="dato">&gt;6 mg/L</p>
+        <p class="desc">Nivel minimo requerido para truchas sanas</p>
+        <canvas class="grafico" width="280" height="190"></canvas>
+      </article>
+
+      <!-- Tarjeta 5: Proteína alimento tradicional -->
+      <article class="card">
+        <span class="icono" role="button" tabindex="0" aria-label="Grafico: Proteina alimento tradicional" data-index="4">E</span>
+        <h3>Alimento tradicional</h3>
+        <p class="dato">38% proteina</p>
+        <p class="desc">Contenido proteico del alimento comercial base</p>
+        <canvas class="grafico" width="280" height="190"></canvas>
+      </article>
+
+      <!-- Tarjeta 6: Reutilización de agua -->
+      <article class="card">
+        <span class="icono" role="button" tabindex="0" aria-label="Grafico: Reutilizacion de agua" data-index="5">D</span>
+        <h3>Reutilizacion de agua</h3>
+        <p class="dato">6 – 10 veces</p>
+        <p class="desc">Ciclos de reuso posible con filtrado biológico</p>
+        <canvas class="grafico" width="280" height="190"></canvas>
+      </article>
+
+      <!-- Tarjeta 7: Costos -->
+      <article class="card">
+        <span class="icono" role="button" tabindex="0" aria-label="Grafico: Costos" data-index="6">C</span>
+        <h3>Costo por kilo</h3>
+        <p class="dato">$1.00 – $2.00</p>
+        <p class="desc">Costo estimado de harina de lombriz vs. alternativa</p>
+        <canvas class="grafico" width="280" height="190"></canvas>
+      </article>
+
+      <!-- Tarjeta 8: Peso de cosecha -->
+      <article class="card">
+        <span class="icono" role="button" tabindex="0" aria-label="Grafico: Peso de cosecha" data-index="7">H</span>
+        <h3>Peso de cosecha</h3>
+        <p class="dato">1 kg</p>
+        <p class="desc">Peso promedio alcanzado por trucha en ciclo</p>
+        <canvas class="grafico" width="280" height="190"></canvas>
+      </article>
+
+    </section>
+
+    <footer>
+      <p><strong>Fuente:</strong> Stanford University Open Virtual Assistant Lab. (2024)</p>
+      <p><strong>Disenado por:</strong> Fernanda Landa Quispe</p>
+    </footer>
+
+  </div>
+
+  <script>
+    /* ============================================================
+       INFRAESTRUCTURA: Partículas flotantes de fondo
+       ============================================================ */
+    (function crearParticulas() {
+      const contenedor = document.querySelector('.particles');
+      const colores = ['#00e6a0', '#f0b429', '#38bdf8', '#c084fc'];
+      for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 4 + 2;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random() * 100 + '%';
+        p.style.background = colores[Math.floor(Math.random() * colores.length)];
+        p.style.animationDuration = (Math.random() * 15 + 12) + 's';
+        p.style.animationDelay = (Math.random() * 10) + 's';
+        contenedor.appendChild(p);
+      }
+    })();
+
+    /* ============================================================
+       INFRAESTRUCTURA: Animación de entrada de tarjetas
+       ============================================================ */
+    const tarjetas = document.querySelectorAll('.card');
+    const observerEntrada = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 80);
+          observerEntrada.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    tarjetas.forEach(t => observerEntrada.observe(t));
+
+    /* ============================================================
+       INFRAESTRUCTURA: Control de estado activo
+       ============================================================ */
+    let activoActual = -1;
+    const animacionesEnCurso = new Set();
+
+    function limpiarAnimaciones() {
+      animacionesEnCurso.forEach(id => cancelAnimationFrame(id));
+      animacionesEnCurso.clear();
+    }
+
+    function activarTarjeta(indice) {
+      /* Si ya está activa, desactivar */
+      if (activoActual === indice) {
+        tarjetas[indice].classList.remove('active');
+        limpiarAnimaciones();
+        activoActual = -1;
+        return;
+      }
+
+      /* Desactivar la anterior */
+      if (activoActual !== -1) {
+        tarjetas[activoActual].classList.remove('active');
+      }
+
+      limpiarAnimaciones();
+
+      /* Activar la nueva */
+      tarjetas[indice].classList.add('active');
+      activoActual = indice;
+
+      /* Retraso para que el canvas tenga dimensiones reales */
+      setTimeout(() => dibujarGrafico(indice), 180);
+    }
+
+    /* Delegación de eventos en los íconos */
+    document.querySelectorAll('.icono').forEach(icono => {
+      const idx = parseInt(icono.dataset.index);
+      icono.addEventListener('click', () => activarTarjeta(idx));
+      icono.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activarTarjeta(idx);
+        }
+      });
+    });
+
+    /* ============================================================
+       UTILIDADES DE DIBUJO
+       ============================================================ */
+
+    /* Convierte porcentaje 0-100 a coordenada Y en el canvas (invierte el eje) */
+    function pY(valor, maxH, pad) {
+      return maxH - (valor / 100) * (maxH - pad * 2) + pad;
+    }
+
+    /* Dibuja texto centrado */
+    function txtCentro(ctx, texto, x, y, opciones) {
+      const opts = opciones || {};
+      ctx.save();
+      ctx.font = (opts.peso || '400') + ' ' + (opts.tam || '11') + 'px "DM Sans", sans-serif';
+      ctx.fillStyle = opts.color || '#7fa894';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(texto, x, y);
+      ctx.restore();
+    }
+
+    /* Crea animación progresiva con easing */
+    function animarGrafico(duracionMs, callbackPaso, callbackFin) {
+      const inicio = performance.now();
+      const id = Symbol('anim');
+
+      function paso(ahora) {
+        let progreso = Math.min((ahora - inicio) / duracionMs, 1);
+        /* Easing suave: ease-out cúbico */
+        progreso = 1 - Math.pow(1 - progreso, 3);
+        callbackPaso(progreso);
+        if (progreso < 1) {
+          animacionesEnCurso.add(id);
+          requestAnimationFrame(paso);
+        } else {
+          animacionesEnCurso.delete(id);
+          if (callbackFin) callbackFin();
+        }
+      }
+      requestAnimationFrame(paso);
+    }
+
+    /* ============================================================
+       GRÁFICO 0: Barras — Proteína en lombrices (54.6% – 62.2%)
+       ============================================================ */
+    function graficoBarras(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+
+      const datos = [
+        { etiqueta: 'Min', valor: 54.6, color: '#00e6a0' },
+        { etiqueta: 'Prom', valor: 58.4, color: '#f0b429' },
+        { etiqueta: 'Max', valor: 62.2, color: '#38bdf8' }
+      ];
+
+      const pad = { izq: 44, der: 16, arr: 18, aba: 36 };
+      const areaW = w - pad.izq - pad.der;
+      const areaH = h - pad.arr - pad.aba;
+      const anchoBarra = 44;
+      const espacio = (areaW - anchoBarra * 3) / 4;
+
+      /* Líneas de cuadrícula */
+      ctx.strokeStyle = 'rgba(127, 168, 148, 0.12)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pY(i * 25, h, pad.aba);
+        ctx.beginPath();
+        ctx.moveTo(pad.izq, y);
+        ctx.lineTo(w - pad.der, y);
+        ctx.stroke();
+        txtCentro(ctx, (i * 25) + '%', pad.izq - 22, y, { tam: '10' });
+      }
+
+      /* Eje Y */
+      ctx.strokeStyle = 'rgba(127, 168, 148, 0.2)';
+      ctx.beginPath();
+      ctx.moveTo(pad.izq, pad.arr);
+      ctx.lineTo(pad.izq, h - pad.aba);
+      ctx.stroke();
+
+      /* Animación de las barras */
+      animarGrafico(900, (p) => {
+        /* Limpiar solo el área de barras */
+        ctx.clearRect(pad.izq + 1, pad.arr - 2, areaW + 2, areaH + 4);
+
+        /* Redibujar cuadrícula */
+        ctx.strokeStyle = 'rgba(127, 168, 148, 0.12)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 4; i++) {
+          const y = pY(i * 25, h, pad.aba);
+          ctx.beginPath();
+          ctx.moveTo(pad.izq, y);
+          ctx.lineTo(w - pad.der, y);
+          ctx.stroke();
+        }
+
+        datos.forEach((d, i) => {
+          const x = pad.izq + espacio + i * (anchoBarra + espacio);
+          const barraH = Math.max(0, (d.valor / 100) * areaH * p);
+          const y = h - pad.aba - barraH;
+
+          /* Sombra de la barra */
+          ctx.fillStyle = 'rgba(0,0,0,0.15)';
+          ctx.beginPath();
+          ctx.roundRect(x + 2, y + 2, anchoBarra, barraH, [6, 6, 0, 0]);
+          ctx.fill();
+
+          /* Barra con gradiente */
+          const grad = ctx.createLinearGradient(x, y, x, h - pad.aba);
+          grad.addColorStop(0, d.color);
+          grad.addColorStop(1, d.color + '44');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.roundRect(x, y, anchoBarra, barraH, [6, 6, 0, 0]);
+          ctx.fill();
+
+          /* Valor sobre la barra */
+          if (p > 0.5) {
+            const alpha = (p - 0.5) * 2;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            txtCentro(ctx, d.valor + '%', x + anchoBarra / 2, y - 12, {
+              tam: '11', peso: '700', color: d.color
+            });
+            ctx.restore();
+          }
+
+          /* Etiqueta debajo */
+          txtCentro(ctx, d.etiqueta, x + anchoBarra / 2, h - pad.aba + 18, { tam: '11', peso: '500' });
+        });
+      });
+    }
+
+    /* ============================================================
+       GRÁFICO 1: Circular (pastel) — Reducción de nutrientes (45%-60%)
+       ============================================================ */
+    function graficoCircular(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.38;
+      const cy = h * 0.5;
+      const radio = Math.max(1, Math.min(w, h) * 0.36);
+      const porcentaje = 0.525; /* Promedio 45%-60% */
+
+      const segmentos = [
+        { prop: porcentaje, color: '#00e6a0', etiqueta: 'Reduccion' },
+        { prop: 1 - porcentaje, color: 'rgba(127,168,148,0.15)', etiqueta: 'Restante' }
+      ];
+
+      let anguloInicio = -Math.PI / 2;
+
+      animarGrafico(1100, (p) => {
+        ctx.clearRect(0, 0, w, h);
+        let angulo = -Math.PI / 2;
+
+        segmentos.forEach((seg, i) => {
+          const angFin = angulo + seg.prop * 2 * Math.PI * p;
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, radio, angulo, angFin);
+          ctx.closePath();
+          ctx.fillStyle = seg.color;
+          ctx.fill();
+
+          /* Borde sutil entre segmentos */
+          ctx.strokeStyle = '#061a14';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          angulo = angFin;
+        });
+
+        /* Porcentaje central */
+        if (p > 0.6) {
+          const alpha = (p - 0.6) / 0.4;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          txtCentro(ctx, Math.round(porcentaje * 100 * p) + '%', cx, cy - 6, {
+            tam: '22', peso: '700', color: '#00e6a0'
+          });
+          txtCentro(ctx, 'reduccion', cx, cy + 16, { tam: '10', color: '#7fa894' });
+          ctx.restore();
+        }
+
+        /* Leyenda a la derecha */
+        if (p > 0.3) {
+          const alpha = Math.min(1, (p - 0.3) / 0.3);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          const lx = w * 0.74;
+          segmentos.forEach((seg, i) => {
+            const ly = cy - 16 + i * 36;
+            ctx.fillStyle = seg.color;
+            ctx.beginPath();
+            ctx.roundRect(lx - 8, ly - 6, 12, 12, 3);
+            ctx.fill();
+            ctx.font = '400 11px "DM Sans", sans-serif';
+            ctx.fillStyle = '#e2f0e8';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(seg.etiqueta, lx + 10, ly);
+          });
+          ctx.restore();
+        }
+      });
+    }
+
+    /* ============================================================
+       GRÁFICO 2: Rango (min-max) — Temperatura (10°C – 18°C)
+       ============================================================ */
+    function graficoRango(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+
+      const pad = { izq: 48, der: 20, arr: 30, aba: 40 };
+      const areaW = w - pad.izq - pad.der;
+      const areaH = h - pad.arr - pad.aba;
+      const rangoTotal = { min: 0, max: 30 }; /* Escala 0-30°C */
+      const rangoOptimo = { min: 10, max: 18 };
+
+      /* Función para convertir °C a posición X */
+      function tempX(temp) {
+        return pad.izq + ((temp - rangoTotal.min) / (rangoTotal.max - rangoTotal.min)) * areaW;
+      }
+
+      /* Función para convertir °C a posición Y (inversa) */
+      function tempY(temp) {
+        return pad.arr + areaH - ((temp - rangoTotal.min) / (rangoTotal.max - rangoTotal.min)) * areaH;
+      }
+
+      animarGrafico(1000, (p) => {
+        ctx.clearRect(0, 0, w, h);
+
+        /* Título */
+        txtCentro(ctx, 'Rango optimo de temperatura', w / 2, 14, { tam: '11', peso: '500', color: '#e2f0e8' });
+
+        /* Fondo gradiente del rango total */
+        const gradFondo = ctx.createLinearGradient(pad.izq, 0, pad.izq + areaW, 0);
+        gradFondo.addColorStop(0, 'rgba(56,189,248,0.05)');
+        gradFondo.addColorStop(0.33, 'rgba(0,230,160,0.08)');
+        gradFondo.addColorStop(0.6, 'rgba(240,180,41,0.08)');
+        gradFondo.addColorStop(1, 'rgba(255,107,90,0.1)');
+        ctx.fillStyle = gradFondo;
+        ctx.beginPath();
+        ctx.roundRect(pad.izq, pad.arr, areaW, areaH, 8);
+        ctx.fill();
+
+        /* Marcas de temperatura en el eje inferior */
+        for (let t = 0; t <= 30; t += 5) {
+          const x = tempX(t);
+          ctx.strokeStyle = 'rgba(127,168,148,0.15)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x, pad.arr);
+          ctx.lineTo(x, pad.arr + areaH);
+          ctx.stroke();
+
+          txtCentro(ctx, t + '°C', x, h - pad.aba + 16, { tam: '10' });
+        }
+
+        /* Zona óptima animada */
+        const xMin = tempX(rangoOptimo.min);
+        const xMax = tempX(rangoOptimo.max);
+        const anchoOptimo = (xMax - xMin) * p;
+
+        const gradOptimo = ctx.createLinearGradient(xMin, 0, xMin + anchoOptimo, 0);
+        gradOptimo.addColorStop(0, '#00e6a0');
+        gradOptimo.addColorStop(1, '#38bdf8');
+        ctx.fillStyle = gradOptimo;
+        ctx.globalAlpha = 0.25 * p;
+        ctx.beginPath();
+        ctx.roundRect(xMin, pad.arr + 6, anchoOptimo, areaH - 12, 6);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+
+        /* Borde del rango óptimo */
+        ctx.strokeStyle = '#00e6a0';
+        ctx.lineWidth = 2;
+        ctx.globalAlpha = p;
+        ctx.beginPath();
+        ctx.roundRect(xMin, pad.arr + 6, anchoOptimo, areaH - 12, 6);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        /* Líneas de borde del rango */
+        [xMin, xMin + anchoOptimo].forEach((x, i) => {
+          ctx.strokeStyle = i === 0 ? '#00e6a0' : '#38bdf8';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(x, pad.arr);
+          ctx.lineTo(x, pad.arr + areaH);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        });
+
+        /* Etiquetas min/max */
+        if (p > 0.5) {
+          const alpha = (p - 0.5) * 2;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          txtCentro(ctx, rangoOptimo.min + '°C', xMin, pad.arr - 10, { tam: '12', peso: '700', color: '#00e6a0' });
+          txtCentro(ctx, rangoOptimo.max + '°C', xMin + anchoOptimo, pad.arr - 10, { tam: '12', peso: '700', color: '#38bdf8' });
+
+          /* Indicador central */
+          const xCentro = xMin + anchoOptimo / 2;
+          txtCentro(ctx, 'OPTIMO', xCentro, pad.arr + areaH / 2, { tam: '13', peso: '700', color: '#ffffff' });
+          ctx.restore();
+        }
+      });
+    }
+
+    /* ============================================================
+       GRÁFICO 3: Indicador gauge — Oxígeno disuelto (>6 mg/L)
+       ============================================================ */
+    function graficoGauge(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w / 2;
+      const cy = h * 0.62;
+      const radio = Math.max(1, Math.min(w, h) * 0.38);
+      const valor = 6;
+      const maxVal = 12;
+      const anguloInicio = Math.PI * 0.8;
+      const anguloFin = Math.PI * 0.2;
+      const anguloTotal = Math.PI * 1.4; /* 252 grados */
+
+      function valorAAngulo(v) {
+        return anguloInicio + (v / maxVal) * anguloTotal;
+      }
+
+      /* Arco de fondo */
+      ctx.beginPath();
+      ctx.arc(cx, cy, radio, anguloInicio, anguloInicio + anguloTotal);
+      ctx.strokeStyle = 'rgba(127,168,148,0.12)';
+      ctx.lineWidth = 18;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+
+      /* Zonas de color en el arco de fondo */
+      const zonas = [
+        { desde: 0, hasta: 0.3, color: 'rgba(255,107,90,0.15)' },
+        { desde: 0.3, hasta: 0.5, color: 'rgba(240,180,41,0.15)' },
+        { desde: 0.5, hasta: 1, color: 'rgba(0,230,160,0.15)' }
+      ];
+      zonas.forEach(z => {
+        ctx.beginPath();
+        ctx.arc(cx, cy, radio, anguloInicio + z.desde * anguloTotal, anguloInicio + z.hasta * anguloTotal);
+        ctx.strokeStyle = z.color;
+        ctx.lineWidth = 18;
+        ctx.lineCap = 'butt';
+        ctx.stroke();
+      });
+
+      animarGrafico(1000, (p) => {
+        /* Limpiar solo el arco animado y el centro */
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, radio + 14, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.clearRect(0, 0, w, h);
+
+        /* Redibujar arco de fondo */
+        ctx.beginPath();
+        ctx.arc(cx, cy, radio, anguloInicio, anguloInicio + anguloTotal);
+        ctx.strokeStyle = 'rgba(127,168,148,0.12)';
+        ctx.lineWidth = 18;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        zonas.forEach(z => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, radio, anguloInicio + z.desde * anguloTotal, anguloInicio + z.hasta * anguloTotal);
+          ctx.strokeStyle = z.color;
+          ctx.lineWidth = 18;
+          ctx.lineCap = 'butt';
+          ctx.stroke();
+        });
+
+        /* Arco animado */
+        const anguloActual = anguloInicio + (valor / maxVal) * anguloTotal * p;
+        const grad = ctx.createLinearGradient(cx - radio, cy, cx + radio, cy);
+        grad.addColorStop(0, '#ff6b5a');
+        grad.addColorStop(0.4, '#f0b429');
+        grad.addColorStop(0.6, '#00e6a0');
+        grad.addColorStop(1, '#00e6a0');
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, radio, anguloInicio, anguloActual);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 18;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        /* Glow del arco */
+        ctx.beginPath();
+        ctx.arc(cx, cy, radio, anguloInicio, anguloActual);
+        ctx.strokeStyle = 'rgba(0,230,160,0.15)';
+        ctx.lineWidth = 30;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        ctx.restore();
+
+        /* Valor central */
+        const valorMostrado = (valor * p).toFixed(1);
+        txtCentro(ctx, valorMostrado + ' mg/L', cx, cy - 4, { tam: '20', peso: '700', color: '#00e6a0' });
+        txtCentro(ctx, 'oxigeno disuelto', cx, cy + 20, { tam: '10', color: '#7fa894' });
+
+        /* Línea mínima */
+        if (p > 0.5) {
+          const alpha = (p - 0.5) * 2;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          const angMin = valorAAngulo(6);
+          const lx = cx + Math.cos(angMin) * (radio + 22);
+          const ly = cy + Math.sin(angMin) * (radio + 22);
+          txtCentro(ctx, 'minimo', lx, ly, { tam: '9', peso: '500', color: '#f0b429' });
+          ctx.restore();
+        }
+      });
+    }
+
+    /* ============================================================
+       GRÁFICO 4: Dona — Proteína alimento tradicional (38%)
+       ============================================================ */
+    function graficoDona(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.38;
+      const cy = h * 0.5;
+      const radioExt = Math.max(2, Math.min(w, h) * 0.37);
+      const radioInt = Math.max(1, radioExt * 0.58);
+      const porcentaje = 0.38;
+
+      const segmentos = [
+        { prop: porcentaje, color: '#f0b429', etiqueta: 'Proteina' },
+        { prop: 1 - porcentaje, color: 'rgba(127,168,148,0.1)', etiqueta: 'Otros nutrientes' }
+      ];
+
+      animarGrafico(1100, (p) => {
+        ctx.clearRect(0, 0, w, h);
+        let angulo = -Math.PI / 2;
+
+        segmentos.forEach((seg) => {
+          const angFin = angulo + seg.prop * 2 * Math.PI * p;
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, radioExt, angulo, angFin);
+          ctx.arc(cx, cy, radioInt, angFin, angulo, true);
+          ctx.closePath();
+          ctx.fillStyle = seg.color;
+          ctx.fill();
+
+          /* Separación entre segmentos */
+          ctx.strokeStyle = '#061a14';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          angulo = angFin;
+        });
+
+        /* Glow del segmento activo */
+        if (p > 0.2) {
+          ctx.save();
+          ctx.globalAlpha = 0.12 * Math.min(1, (p - 0.2) / 0.3);
+          ctx.beginPath();
+          ctx.arc(cx, cy, radioExt + 6, -Math.PI / 2, -Math.PI / 2 + porcentaje * 2 * Math.PI * p);
+          ctx.strokeStyle = '#f0b429';
+          ctx.lineWidth = 12;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        /* Porcentaje central */
+        if (p > 0.6) {
+          const alpha = (p - 0.6) / 0.4;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          txtCentro(ctx, Math.round(porcentaje * 100 * p) + '%', cx, cy - 4, {
+            tam: '22', peso: '700', color: '#f0b429'
+          });
+          txtCentro(ctx, 'proteina', cx, cy + 18, { tam: '10', color: '#7fa894' });
+          ctx.restore();
+        }
+
+        /* Leyenda */
+        if (p > 0.3) {
+          const alpha = Math.min(1, (p - 0.3) / 0.3);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          const lx = w * 0.76;
+          segmentos.forEach((seg, i) => {
+            const ly = cy - 16 + i * 36;
+            ctx.fillStyle = seg.color;
+            ctx.beginPath();
+            ctx.roundRect(lx - 8, ly - 6, 12, 12, 3);
+            ctx.fill();
+            ctx.font = '400 11px "DM Sans", sans-serif';
+            ctx.fillStyle = '#e2f0e8';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(seg.etiqueta, lx + 10, ly);
+          });
+          ctx.restore();
+        }
+      });
+    }
+
+    /* ============================================================
+       GRÁFICO 5: Barras múltiples — Reutilización de agua (6-10 veces)
+       ============================================================ */
+    function graficoBarrasMultiples(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+
+      const datos = [
+        { etiqueta: 'Sin lombriz', valores: [2, 3, 4], color: 'rgba(255,107,90,0.7)' },
+        { etiqueta: 'Con lombriz', valores: [6, 8, 10], color: '#00e6a0' }
+      ];
+
+      const subEtiquetas = ['Min', 'Medio', 'Max'];
+      const pad = { izq: 52, der: 16, arr: 18, aba: 44 };
+      const areaW = w - pad.izq - pad.der;
+      const areaH = h - pad.arr - pad.aba;
+      const maxVal = 11;
+      const grupoAncho = areaW / 2;
+      const barraAncho = 20;
+      const barraEspacio = 6;
+
+      /* Cuadrícula */
+      ctx.strokeStyle = 'rgba(127,168,148,0.1)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 5; i++) {
+        const y = pY((i * maxVal / 5) / maxVal * 100, h, pad.aba);
+        ctx.beginPath();
+        ctx.moveTo(pad.izq, y);
+        ctx.lineTo(w - pad.der, y);
+        ctx.stroke();
+        txtCentro(ctx, Math.round(i * maxVal / 5) + 'x', pad.izq - 24, y, { tam: '10' });
+      }
+
+      animarGrafico(950, (p) => {
+        /* Limpiar área de barras */
+        ctx.clearRect(pad.izq + 1, pad.arr - 2, areaW + 2, areaH + 4);
+
+        /* Redibujar cuadrícula */
+        ctx.strokeStyle = 'rgba(127,168,148,0.1)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 5; i++) {
+          const y = pY((i * maxVal / 5) / maxVal * 100, h, pad.aba);
+          ctx.beginPath();
+          ctx.moveTo(pad.izq, y);
+          ctx.lineTo(w - pad.der, y);
+          ctx.stroke();
+        }
+
+        datos.forEach((grupo, gi) => {
+          const grupoInicio = pad.izq + gi * grupoAncho + grupoAncho * 0.15;
+          const totalBarrasW = grupo.valores.length * barraAncho + (grupo.valores.length - 1) * barraEspacio;
+
+          grupo.valores.forEach((val, vi) => {
+            const x = grupoInicio + vi * (barraAncho + barraEspacio);
+            const barraH = Math.max(0, (val / maxVal) * areaH * p);
+            const y = h - pad.aba - barraH;
+
+            /* Barra */
+            const grad = ctx.createLinearGradient(x, y, x, h - pad.aba);
+            grad.addColorStop(0, grupo.color);
+            grad.addColorStop(1, grupo.color.includes('rgba') ? 'rgba(255,107,90,0.2)' : 'rgba(0,230,160,0.2)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.roundRect(x, y, barraAncho, barraH, [4, 4, 0, 0]);
+            ctx.fill();
+
+            /* Valor */
+            if (p > 0.6) {
+              ctx.save();
+              ctx.globalAlpha = (p - 0.6) / 0.4;
+              txtCentro(ctx, val + 'x', x + barraAncho / 2, y - 10, {
+                tam: '10', peso: '700', color: grupo.color.includes('rgba') ? '#ff6b5a' : '#00e6a0'
+              });
+              ctx.restore();
+            }
+
+            /* Sub-etiqueta */
+            if (vi === 1) {
+              txtCentro(ctx, subEtiquetas[vi], x + barraAncho / 2, h - pad.aba + 12, { tam: '9' });
+            }
+          });
+
+          /* Etiqueta de grupo */
+          txtCentro(ctx, grupo.etiqueta, grupoInicio + totalBarrasW / 2, h - pad.aba + 28, {
+            tam: '10', peso: '500', color: '#e2f0e8'
+          });
+        });
+      });
+    }
+
+    /* ============================================================
+       GRÁFICO 6: Comparativo — Costos ($1.00 – $2.00)
+       ============================================================ */
+    function graficoComparativo(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+
+      const datos = [
+        { etiqueta: 'Harina de lombriz', valor: 1.0, color: '#00e6a0' },
+        { etiqueta: 'Harina de pescado', valor: 1.6, color: '#f0b429' },
+        { etiqueta: 'Alimento balanceado', valor: 2.0, color: '#ff6b5a' }
+      ];
+
+      const pad = { izq: 20, der: 20, arr: 22, aba: 40 };
+      const areaW = w - pad.izq - pad.der;
+      const areaH = h - pad.arr - pad.aba;
+      const barraH = 26;
+      const espacio = (areaH - barraH * 3) / 4;
+      const maxVal = 2.2;
+
+      animarGrafico(1000, (p) => {
+        ctx.clearRect(0, 0, w, h);
+
+        /* Título */
+        txtCentro(ctx, 'Costo por kilo (USD)', w / 2, 10, { tam: '10', peso: '500', color: '#7fa894' });
+
+        datos.forEach((d, i) => {
+          const y = pad.arr + i * (barraH + espacio);
+          const anchoBarra = Math.max(0, (d.valor / maxVal) * areaW * p);
+
+          /* Fondo de la barra */
+          ctx.fillStyle = 'rgba(127,168,148,0.06)';
+          ctx.beginPath();
+          ctx.roundRect(pad.izq, y, areaW, barraH, 6);
+          ctx.fill();
+
+          /* Barra animada */
+          const grad = ctx.createLinearGradient(pad.izq, 0, pad.izq + anchoBarra, 0);
+          grad.addColorStop(0, d.color);
+          grad.addColorStop(1, d.color + 'aa');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.roundRect(pad.izq, y, Math.max(0, anchoBarra), barraH, 6);
+          ctx.fill();
+
+          /* Glow */
+          ctx.save();
+          ctx.globalAlpha = 0.1 * p;
+          ctx.fillStyle = d.color;
+          ctx.beginPath();
+          ctx.roundRect(pad.izq, y - 2, Math.max(0, anchoBarra), barraH + 4, 8);
+          ctx.fill();
+          ctx.restore();
+
+          /* Etiqueta izquierda */
+          ctx.save();
+          ctx.font = '400 10px "DM Sans", sans-serif';
+          ctx.fillStyle = '#e2f0e8';
+          ctx.textAlign = 'right';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(d.etiqueta, pad.izq - 6, y + barraH / 2);
+          ctx.restore();
+
+          /* Valor a la derecha de la barra */
+          if (p > 0.5) {
+            const alpha = (p - 0.5) * 2;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            txtCentro(ctx, '$' + d.valor.toFixed(2), pad.izq + Math.max(0, anchoBarra) + 28, y + barraH / 2, {
+              tam: '12', peso: '700', color: d.color
+            });
+            ctx.restore();
+          }
+        });
+      });
+    }
+
+    /* ============================================================
+       GRÁFICO 7: Progreso — Peso de cosecha (1 kg)
+       ============================================================ */
+    function graficoProgreso(ctx, w, h) {
+      ctx.clearRect(0, 0, w, h);
+
+      const objetivo = 1.0; /* kg */
+      const semanas = [
+        { etiqueta: 'Sem 4', valor: 0.15 },
+        { etiqueta: 'Sem 8', valor: 0.35 },
+        { etiqueta: 'Sem 12', valor: 0.6 },
+        { etiqueta: 'Sem 16', valor: 0.85 },
+        { etiqueta: 'Cosecha', valor: 1.0 }
+      ];
+
+      const pad = { izq: 50, der: 16, arr: 20, aba: 36 };
+      const areaW = w - pad.izq - pad.der;
+      const areaH = h - pad.arr - pad.aba;
+
+      /* Cuadrícula */
+      ctx.strokeStyle = 'rgba(127,168,148,0.1)';
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const val = i * 0.25;
+        const y = pY(val / objetivo * 100, h, pad.aba);
+        ctx.beginPath();
+        ctx.moveTo(pad.izq, y);
+        ctx.lineTo(w - pad.der, y);
+        ctx.stroke();
+        txtCentro(ctx, val.toFixed(2) + ' kg', pad.izq - 26, y, { tam: '9' });
+      }
+
+      /* Línea objetivo */
+      const yObjetivo = pY(100, h, pad.aba);
+      ctx.setLineDash([6, 4]);
+      ctx.strokeStyle = 'rgba(240,180,41,0.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad.izq, yObjetivo);
+      ctx.lineTo(w - pad.der, yObjetivo);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const puntoEspacio = areaW / (semanas.length - 1);
+
+      animarGrafico(1200, (p) => {
+        ctx.clearRect(pad.izq + 1, pad.arr - 2, areaW + 2, areaH + 4);
+
+        /* Redibujar cuadrícula */
+        ctx.strokeStyle = 'rgba(127,168,148,0.1)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 4; i++) {
+          const val = i * 0.25;
+          const y = pY(val / objetivo * 100, h, pad.aba);
+          ctx.beginPath();
+          ctx.moveTo(pad.izq, y);
+          ctx.lineTo(w - pad.der, y);
+          ctx.stroke();
+        }
+
+        /* Línea objetivo */
+        ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = 'rgba(240,180,41,0.35)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(pad.izq, yObjetivo);
+        ctx.lineTo(w - pad.der, yObjetivo);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (p < 0.02) return;
+
+        /* Área rellena bajo la curva */
+        ctx.beginPath();
+        ctx.moveTo(pad.izq, h - pad.aba);
+        semanas.forEach((s, i) => {
+          const x = pad.izq + i * puntoEspacio;
+          const y = pY(s.valor / objetivo * 100 * Math.min(1, p * 1.15), h, pad.aba);
+          if (i === 0) ctx.lineTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.lineTo(pad.izq + (semanas.length - 1) * puntoEspacio, h - pad.aba);
+        ctx.closePath();
+        const gradArea = ctx.createLinearGradient(0, pad.arr, 0, h - pad.aba);
+        gradArea.addColorStop(0, 'rgba(0,230,160,0.15)');
+        gradArea.addColorStop(1, 'rgba(0,230,160,0.02)');
+        ctx.fillStyle = gradArea;
+        ctx.fill();
+
+        /* Línea de progreso */
+        ctx.beginPath();
+        semanas.forEach((s, i) => {
+          const x = pad.izq + i * puntoEspacio;
+          const y = pY(s.valor / objetivo * 100 * Math.min(1, p * 1.15), h, pad.aba);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = '#00e6a0';
+        ctx.lineWidth = 3;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        /* Glow de la línea */
+        ctx.beginPath();
+        semanas.forEach((s, i) => {
+          const x = pad.izq + i * puntoEspacio;
+          const y = pY(s.valor / objetivo * 100 * Math.min(1, p * 1.15), h, pad.aba);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.strokeStyle = 'rgba(0,230,160,0.2)';
+        ctx.lineWidth = 10;
+        ctx.stroke();
+
+        /* Puntos y etiquetas */
+        semanas.forEach((s, i) => {
+          const x = pad.izq + i * puntoEspacio;
+          const valAnimado = s.valor * Math.min(1, p * 1.15);
+          const y = pY(valAnimado / objetivo * 100, h, pad.aba);
+
+          /* Punto */
+          ctx.beginPath();
+          ctx.arc(x, y, 5, 0, Math.PI * 2);
+          ctx.fillStyle = '#061a14';
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(x, y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = '#00e6a0';
+          ctx.fill();
+
+          /* Valor encima */
+          if (p > 0.4) {
+            const alpha = Math.min(1, (p - 0.4) / 0.3);
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            txtCentro(ctx, valAnimado.toFixed(2), x, y - 14, { tam: '10', peso: '700', color: '#00e6a0' });
+            ctx.restore();
+          }
+
+          /* Etiqueta debajo */
+          txtCentro(ctx, s.etiqueta, x, h - pad.aba + 16, { tam: '9' });
+        });
+
+        /* Etiqueta objetivo */
+        if (p > 0.7) {
+          ctx.save();
+          ctx.globalAlpha = (p - 0.7) / 0.3;
+          txtCentro(ctx, 'Objetivo 1 kg', w - pad.der - 40, yObjetivo - 10, {
+            tam: '9', peso: '500', color: '#f0b429'
+          });
+          ctx.restore();
+        }
+      });
+    }
+
+    /* ============================================================
+       DESPACHADOR: Selecciona y dibuja el gráfico correcto
+       ============================================================ */
+    function dibujarGrafico(indice) {
+      const canvas = tarjetas[indice].querySelector('.grafico');
+      if (!canvas) return;
+
+      /* Configurar resolución para pantallas retina */
+      const dpr = window.devicePixelRatio || 1;
+      const rectCSS = { w: 280, h: 190 };
+      canvas.width = rectCSS.w * dpr;
+      canvas.height = rectCSS.h * dpr;
+      canvas.style.width = rectCSS.w + 'px';
+      canvas.style.height = rectCSS.h + 'px';
+
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const w = rectCSS.w;
+      const h = rectCSS.h;
+
+      switch (indice) {
+        case 0: graficoBarras(ctx, w, h); break;
+        case 1: graficoCircular(ctx, w, h); break;
+        case 2: graficoRango(ctx, w, h); break;
+        case 3: graficoGauge(ctx, w, h); break;
+        case 4: graficoDona(ctx, w, h); break;
+        case 5: graficoBarrasMultiples(ctx, w, h); break;
+        case 6: graficoComparativo(ctx, w, h); break;
+        case 7: graficoProgreso(ctx, w, h); break;
+      }
+    }
+  </script>
+</body>
+</html>
